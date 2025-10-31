@@ -1,0 +1,84 @@
+-- SPEED PANEL FOR EXECUTOR BY UWUXINO 🌈
+
+local speed = 16
+local plr = game.Players.LocalPlayer
+
+-- Rainbow text function
+function rainbow(t)
+    return Color3.fromHSV((tick()/t)%1,1,1)
+end
+
+-- Display Panel
+local ScreenGui = Instance.new("ScreenGui", plr:WaitForChild("PlayerGui"))
+ScreenGui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", ScreenGui)
+frame.Position = UDim2.new(0.02,0,0.30,0)
+frame.Size = UDim2.new(0,200,0,120)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Active = true
+frame.Draggable = true  -- executor friendly drag
+
+local label = Instance.new("TextLabel", frame)
+label.Size = UDim2.new(1,0,0.3,0)
+label.Text = "Speed: "..speed
+label.Font = Enum.Font.GothamBold
+label.TextSize = 26
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.new(1,1,1)
+
+local plus = Instance.new("TextButton", frame)
+plus.Size = UDim2.new(1,0,0.3,0)
+plus.Position = UDim2.new(0,0,0.3,0)
+plus.Text = "+"
+plus.TextScaled = true
+plus.BackgroundTransparency = 1
+plus.TextColor3 = Color3.new(1,1,1)
+
+local minus = Instance.new("TextButton", frame)
+minus.Size = UDim2.new(1,0,0.3,0)
+minus.Position = UDim2.new(0,0,0.60,0)
+minus.Text = "-"
+minus.TextScaled = true
+minus.BackgroundTransparency = 1
+minus.TextColor3 = Color3.new(1,1,1)
+
+local foot = Instance.new("TextLabel", frame)
+foot.Size = UDim2.new(1,0,0.2,0)
+foot.Position = UDim2.new(0,0,0.8,0)
+foot.Text = "BY UWUXINO 🌈"
+foot.Font = Enum.Font.GothamBold
+foot.TextSize = 18
+foot.BackgroundTransparency = 1
+
+-- Apply Speed
+function update()
+    pcall(function()
+        plr.Character.Humanoid.WalkSpeed = speed
+        label.Text = "Speed: "..speed
+    end)
+end
+update()
+
+plus.MouseButton1Click:Connect(function()
+    speed += 2
+    update()
+end)
+
+minus.MouseButton1Click:Connect(function()
+    speed -= 2
+    if speed < 0 then speed = 0 end
+    update()
+end)
+
+-- Rainbow Name
+task.spawn(function()
+    while task.wait() do
+        foot.TextColor3 = rainbow(3)
+    end
+end)
+
+plr.CharacterAdded:Connect(function()
+    task.wait(1)
+    update()
+end)
