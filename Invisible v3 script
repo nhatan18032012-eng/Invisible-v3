@@ -1,0 +1,76 @@
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+local function setupCharacter(char)
+	local humanoid = char:WaitForChild("Humanoid")
+	local invisible = false
+
+	-- Tạo GUI nếu chưa có
+	local gui = player.PlayerGui:FindFirstChild("HideGui")
+	if not gui then
+		gui = Instance.new("ScreenGui")
+		gui.Name = "HideGui"
+		gui.ResetOnSpawn = false
+		gui.Parent = player:WaitForChild("PlayerGui")
+
+		-- Nút Mobile
+		local button = Instance.new("TextButton")
+		button.Name = "HideButton"
+		button.Text = "Hide"
+		button.Size = UDim2.new(0,100,0,40)
+		button.Position = UDim2.new(1,-110,0,10)
+		button.BackgroundColor3 = Color3.fromRGB(255,0,0)
+		button.TextColor3 = Color3.new(1,1,1)
+		button.Parent = gui
+
+		-- 🌈 Text Rainbow "by uwuxino"
+		local text = Instance.new("TextLabel")
+		text.Text = "by uwuxino"
+		text.Size = UDim2.new(0,150,0,30)
+		text.Position = UDim2.new(0,10,1,-40)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.GothamBold
+		text.TextScaled = true
+		text.Parent = gui
+
+		-- 🌈 Hiệu ứng Rainbow Loop
+		task.spawn(function()
+			local hue = 0
+			while text.Parent do
+				hue = hue + 0.01
+				if hue >= 1 then hue = 0 end
+				text.TextColor3 = Color3.fromHSV(hue,1,1)
+				task.wait(0.02)
+			end
+		end)
+
+		local function toggleInvisible()
+			invisible = not invisible
+			for _,v in ipairs(char:GetDescendants()) do
+				if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+					v.Transparency = invisible and 1 or 0
+					if v:FindFirstChild("face") then
+						v.face.Transparency = invisible and 1 or 0
+					end
+				end
+				if v:IsA("Decal") then
+					v.Transparency = invisible and 1 or 0
+				end
+			end
+		end
+
+		button.MouseButton1Click:Connect(toggleInvisible)
+		
+		UIS.InputBegan:Connect(function(input, gp)
+			if gp then return end
+			if input.KeyCode == Enum.KeyCode.H then
+				toggleInvisible()
+			end
+		end)
+	end
+end
+
+-- Respawn support
+player.CharacterAdded:Connect(setupCharacter)
+if player.Character then setupCharacter(player.Character) end
